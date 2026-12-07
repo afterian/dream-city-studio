@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream City Studio — The logo</title>
+<link rel="icon" href="logo/app-icon-night.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html,body{background:var(--paper)}
+  .run{position:absolute}
+  .run>*{opacity:1;transform:none}.run::after{transform:none}
+  .sheet{padding:clamp(100px,11vw,170px) var(--pad) clamp(50px,6vw,90px);max-width:1640px;margin:0 auto}
+  .sheet h1{font:800 clamp(44px,8vw,140px)/.9 var(--sans);font-stretch:85%;letter-spacing:-.04em;margin:.2em 0 .1em}
+  .sheet h1 em{color:var(--pink)}
+  .lede{font-size:clamp(18px,1.7vw,26px);max-width:34em;margin-top:1em}
+  h2.k{font:800 clamp(28px,3.6vw,60px)/1 var(--sans);font-stretch:86%;letter-spacing:-.03em;margin:clamp(70px,9vw,140px) 0 clamp(16px,2vw,30px);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+  h2.k .serif{font-size:.5em;color:var(--pink)}
+  .stage{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,50px);align-items:stretch;margin-top:clamp(30px,4vw,60px)}
+  .tile{position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(26px,4vw,70px);min-height:clamp(200px,24vw,380px);overflow:hidden}
+  .tile svg{width:100%;height:auto;flex:none;overflow:visible;display:block}
+  .tile>div{flex:none}
+  .tile .fig{position:absolute;left:16px;bottom:13px;opacity:.7}
+  .tile.big{min-height:clamp(320px,44vw,660px);background:var(--sky);cursor:pointer}
+  .tile.big svg{width:min(62%,440px)}
+  .tile.big .serif{position:absolute;right:18px;bottom:14px;color:var(--paper);font-size:clamp(16px,1.6vw,24px)}
+  .anim svg{transform:rotate(-90deg);transition:transform .8s var(--spring)}
+  .anim .dc-band{transform-origin:74px 100px;transform:scale(0);transition:transform .7s var(--spring)}
+  .anim .dc-tower{transform-origin:52px 100px;transform:scaleY(0);transition:transform .6s var(--out)}
+  .anim .dc-star{transform-origin:160px 30px;transform:scale(0) rotate(-90deg);transition:transform .6s var(--spring)}
+  .anim.s1 .dc-tower,.anim.s1 .dc-band{transform:none}
+  .anim.s1 .dc-b0{transition-delay:.12s}.anim.s1 .dc-b1{transition-delay:.24s}.anim.s1 .dc-b2{transition-delay:.36s}.anim.s1 .dc-b3{transition-delay:.48s}
+  .anim.s2 svg{transform:none}.anim.s2 .dc-star{transform:none;transition-delay:.45s;animation:twk 2.4s ease-in-out 1.2s infinite alternate}
+  .anim.s2 .dc-win{animation:tw 3.2s steps(1) infinite}.anim.s2 .dc-win:nth-child(odd){animation-delay:-1.3s}.anim.s2 .dc-win:nth-child(3n){animation-delay:-2.2s}
+  @keyframes twk{to{transform:scale(1.25) rotate(20deg)}}
+  .idea{display:grid;gap:clamp(14px,2vw,30px);align-content:space-between}
+  .idea .row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,22px)}
+  .idea .tile{min-height:0;aspect-ratio:1;padding:16%}
+  .idea p{font-size:clamp(17px,1.6vw,24px);max-width:26em}
+  .grid{display:grid;gap:clamp(12px,1.6vw,26px)}
+  .g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+  .g4 .tile{padding:12%}.g4 .tile svg{width:78%}
+  .wide .tile svg{width:86%}
+  .alpha{display:flex;flex-wrap:wrap;gap:clamp(10px,1.6vw,26px);align-items:flex-end}
+  .alpha svg{height:clamp(60px,8.5vw,140px);width:auto;overflow:visible;transition:transform .5s var(--spring)}
+  .alpha svg:hover{transform:translateY(-14%) rotate(-6deg)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:clamp(10px,1.2vw,18px)}
+  .sw{aspect-ratio:1/1.1;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font:800 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;box-shadow:5px 6px 0 rgba(36,20,63,.18);transition:transform .5s var(--spring)}
+  .sw:hover{transform:rotate(-3deg) translateY(-8px)}
+  .sw span{font:400 italic 15px/1.2 var(--serif);letter-spacing:0;text-transform:none}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,50px)}
+  .types .a{font:800 clamp(50px,8vw,140px)/.9 var(--sans);font-stretch:85%;letter-spacing:-.04em}
+  .types .b{font:500 italic clamp(44px,7vw,120px)/1 var(--serif);color:var(--pink)}
+  .sizes{display:flex;align-items:flex-end;gap:clamp(18px,3vw,50px);flex-wrap:wrap}
+  .files{columns:3 220px;font-size:15px;margin-top:10px}
+  .files a{display:block;padding:7px 0;border-bottom:1px solid rgba(36,20,63,.18);break-inside:avoid}
+  .files a:hover{color:var(--pink)}
+  @media (max-width:820px){.stage,.types{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="is-ready">
+<div class="grain" aria-hidden="true"></div>
+<header class="run" data-tone="ink">
+  <a class="run-brand" href="index.html"><span class="run-mark" id="runMark"></span><b>Dream City</b></a>
+  <span class="run-chapter serif"><span>— the logo, in which everything is a D</span></span>
+  <nav class="run-nav"><a href="index.html">Back to the site</a></nav>
+  <span class="run-page serif">p. 0</span>
+</header>
+
+<main class="sheet">
+  <p class="fig">fig. 0 — Identity</p>
+  <h1>A tower, a sunrise, <em>a D.</em></h1>
+  <p class="lede">The mark is a capital D cut from two pieces of paper: a tower for the stem (City) and a rising sun of nested arcs for the bowl (Dream). Lay it on its back and it is a sunrise over a skyline. Stand it up and it is our initial.</p>
+
+  <div class="stage">
+    <div class="tile big anim" id="anim" title="Click to replay"><span class="serif">(tap to replay.)</span></div>
+    <div class="idea">
+      <div class="row">
+        <div class="tile" style="background:var(--yellow)" id="ideaSun"><span class="fig">Dream</span></div>
+        <div class="tile" style="background:var(--pink)" id="ideaTower"><span class="fig">City</span></div>
+        <div class="tile" style="background:var(--night);color:var(--paper)" id="ideaD"><span class="fig">Studio</span></div>
+      </div>
+      <p>It borrows directly from the MotionDesign film: layered cut paper with a soft offset shadow, the sun that keeps coming up, a lit window or two, and a single four-point star from the night-sky shot.</p>
+      <p class="serif" style="font-size:clamp(20px,2.2vw,34px);color:var(--pink)">(almost there. there.)</p>
+    </div>
+  </div>
+
+  <h2 class="k">The mark <span class="serif">(on anything)</span></h2>
+  <div class="grid g4" id="marks"></div>
+
+  <h2 class="k">Lockups <span class="serif">(mark, Dream City, Studio)</span></h2>
+  <div class="grid g2 wide" id="lockups"></div>
+
+  <h2 class="k">The alphabet <span class="serif">(twelve letters, scissor-cut)</span></h2>
+  <div class="alpha" id="alpha"></div>
+  <div class="grid g3 wide" id="words" style="margin-top:clamp(20px,3vw,44px)"></div>
+
+  <h2 class="k">Colour <span class="serif">(straight from the film)</span></h2>
+  <div class="swatches" id="swatches"></div>
+
+  <h2 class="k">Type <span class="serif">(a shout and an aside)</span></h2>
+  <div class="types">
+    <div><p class="fig">Bricolage Grotesque — 800, condensed</p><p class="a">Everything moves.</p></div>
+    <div><p class="fig">Fraunces — italic</p><p class="b">(there, there.)</p></div>
+  </div>
+
+  <h2 class="k">Small sizes <span class="serif">(flat, no shadows)</span></h2>
+  <div class="sizes" id="sizes"></div>
+
+  <h2 class="k">Files <span class="serif">(SVG, in /logo)</span></h2>
+  <div class="files" id="files"></div>
+</main>
+
+<script src="js/brand.js"></script>
+<script>
+(function () {
+  var P = DC.PALETTE, $ = function (id) { return document.getElementById(id); };
+  $('runMark').innerHTML = DC.markSVG({ variant: 'flat' });
+
+  // animated mark
+  var anim = $('anim');
+  anim.insertAdjacentHTML('afterbegin', DC.markSVG({ variant: 'dark', star: P.yellow }));
+  function play() {
+    anim.classList.remove('s1', 's2'); void anim.offsetWidth;
+    setTimeout(function () { anim.classList.add('s1'); }, 150);
+    setTimeout(function () { anim.classList.add('s2'); }, 1300);
+  }
+  anim.addEventListener('click', play); play();
+
+  // the idea, in three parts
+  var arcs = '', R = [78, 60, 42, 24], C = [P.pink, P.orange, P.paper, P.teal];
+  R.forEach(function (r, i) { arcs += '<path d="M' + (100 - r) + ',150 A' + r + ',' + r + ' 0 0 1 ' + (100 + r) + ',150Z" fill="' + C[i] + '"/>'; });
+  $('ideaSun').insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 200 200">' + arcs + '</svg>');
+  var win = ''; for (var r = 0; r < 6; r++) for (var c = 0; c < 2; c++) win += '<rect x="' + (86 + c * 18) + '" y="' + (34 + r * 24) + '" width="10" height="12" rx="1" fill="' + (r === 1 && c ? P.pink : P.yellow) + '"/>';
+  $('ideaTower').insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 200 200"><rect x="78" y="22" width="44" height="156" rx="2" fill="' + P.ink + '"/>' + win + '</svg>');
+  $('ideaD').insertAdjacentHTML('afterbegin', DC.markSVG({ variant: 'dark' }));
+
+  // marks on grounds
+  var marks = [
+    [P.paper, { variant: 'light' }, 'On paper', P.ink], [P.night, { variant: 'dark' }, 'On night', P.paper],
+    ['#27AEA6', { variant: 'dark', star: P.yellow }, 'On teal', P.paper], [P.yellow, { variant: 'light' }, 'On yellow', P.ink],
+    [P.pink, { variant: 'mono', color: P.ink }, 'One colour — ink', P.ink], [P.ink, { variant: 'mono', color: P.paper }, 'One colour — paper', P.paper],
+    [P.cobalt, { variant: 'mono', color: P.yellow }, 'One colour — any', P.paper], ['#E9DFC8', { variant: 'flat' }, 'Flat', P.ink]
+  ];
+  $('marks').innerHTML = marks.map(function (m) { return '<div class="tile" style="background:' + m[0] + ';color:' + m[3] + '">' + DC.markSVG(m[1]) + '<span class="fig">' + m[2] + '</span></div>'; }).join('');
+
+  $('lockups').innerHTML =
+    '<div class="tile" style="background:' + P.paper + ';box-shadow:inset 0 0 0 1.5px rgba(36,20,63,.15)">' + DC.lockupSVG({ variant: 'light' }) + '<span class="fig">Horizontal</span></div>' +
+    '<div class="tile" style="background:' + P.night + ';color:' + P.paper + '">' + DC.lockupSVG({ variant: 'dark' }) + '<span class="fig">Horizontal, night</span></div>' +
+    '<div class="tile" style="background:#27AEA6;color:' + P.paper + '"><div style="width:46%">' + DC.lockupSVG({ variant: 'dark', stacked: true }) + '</div><span class="fig">Stacked</span></div>' +
+    '<div class="tile" style="background:' + P.yellow + '"><div style="width:46%">' + DC.lockupSVG({ variant: 'light', stacked: true }) + '</div><span class="fig">Stacked, sun</span></div>';
+
+  $('alpha').innerHTML = Object.keys(DC.LETTERS).map(function (k, i) {
+    var g = DC.LETTERS[k];
+    return '<svg viewBox="0 0 ' + (g.w + 5) + ' 106"><path d="' + g.d + '" transform="translate(4 5)" fill="' + P.ink + '" opacity=".2"/><path d="' + g.d + '" fill="' + DC.MULTI[i % 9] + '"/></svg>';
+  }).join('');
+  $('words').innerHTML =
+    '<div class="tile" style="background:' + P.paper + ';box-shadow:inset 0 0 0 1.5px rgba(36,20,63,.15)">' + DC.wordSVG('DREAM CITY', { color: 'multi' }) + '<span class="fig">Party</span></div>' +
+    '<div class="tile" style="background:' + P.pink + '">' + DC.wordSVG('DREAM CITY', { color: P.ink }) + '<span class="fig">Ink</span></div>' +
+    '<div class="tile" style="background:' + P.purple + ';color:' + P.paper + '">' + DC.wordSVG('DREAM CITY', { color: P.paper, shadow: true }) + '<span class="fig">Paper</span></div>';
+
+  var names = { ink: 'plum ink', paper: 'cut paper', pink: 'the hills', orange: 'sun rays', yellow: 'the sun', teal: 'the sea', green: 'the tree', cobalt: 'the drop', purple: 'the whale', lilac: 'felt sky', night: 'night sky' };
+  $('swatches').innerHTML = Object.keys(P).map(function (k) {
+    var dark = ['ink', 'cobalt', 'purple', 'night', 'green'].indexOf(k) >= 0;
+    return '<div class="sw" style="background:' + P[k] + ';color:' + (dark ? P.paper : P.ink) + '">' + k + '<br>' + P[k] + '<span>(' + names[k] + ')</span></div>';
+  }).join('');
+
+  $('sizes').innerHTML = [128, 72, 48, 32, 20].map(function (s) { return '<div style="text-align:center"><div style="width:' + s + 'px">' + DC.markSVG({ variant: s < 72 ? 'flat' : 'light' }) + '</div><p class="fig" style="margin-top:8px;opacity:.6">' + s + '</p></div>'; }).join('') +
+    '<div style="width:96px"><img src="logo/app-icon-night.svg" alt="App icon, night" style="width:100%;display:block"></div><div style="width:96px"><img src="logo/app-icon-paper.svg" alt="App icon, paper" style="width:100%;display:block;box-shadow:0 0 0 1.5px rgba(36,20,63,.15);border-radius:22%"></div>';
+
+  $('files').innerHTML = ['mark-on-light', 'mark-on-dark', 'mark-flat', 'mark-mono-ink', 'mark-mono-paper', 'wordmark-ink', 'wordmark-paper', 'wordmark-multi', 'lockup-horizontal-on-light', 'lockup-horizontal-on-dark', 'lockup-stacked-on-light', 'lockup-stacked-on-dark', 'app-icon-night', 'app-icon-paper']
+    .map(function (f) { return '<a href="logo/' + f + '.svg">' + f + '.svg</a>'; }).join('');
+})();
+</script>
+</body>
+</html>
