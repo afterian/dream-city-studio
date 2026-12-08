@@ -150,7 +150,12 @@ const DEFAULT_GROUND = { story: 'rose', plates: 'print', pinboard: 'paper', wide
 function page(c, i) {
   const next = CASES[(i + 1) % CASES.length];
   let chapterNo = 1;
-  const sections = c.blocks.map((b, k) => {
+  // the scroll-scrubbed filmstrip ("strip") is switched off site-wide: it took too long to scroll through.
+  // Its blocks stay in cases.cjs; the figure numbers after it are renumbered so there is no gap.
+  const blocks = c.blocks.filter(b => b.type !== 'strip');
+  let figNo = 1;
+  blocks.forEach(b => { if (/^fig\. \d+/.test(b.fig || '')) b.fig = b.fig.replace(/^fig\. \d+/, 'fig. ' + (++figNo)); });
+  const sections = blocks.map((b, k) => {
     if (b.type !== 'pull') chapterNo++;
     const g = b.ground || DEFAULT_GROUND[b.type];
     const chapter = `${two(b.type === 'pull' ? chapterNo : chapterNo)}, ${b.chapter}`;
